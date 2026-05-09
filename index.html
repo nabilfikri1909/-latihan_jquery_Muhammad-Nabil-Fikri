@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>jQuery Playground 🎮</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-tag">📚 Latihan jQuery — Pemrograman Web Dasar</div>
+      <h1>jQuery <span>Playground</span> 🎮</h1>
+      <p class="header-sub">Eksplorasi interaktif: Hide/Show · Fade · Slide · Animate · Stop · Callback · Chaining</p>
+    </div>
+    <div class="floating-shapes">
+      <div class="shape s1">◆</div>
+      <div class="shape s2">●</div>
+      <div class="shape s3">▲</div>
+      <div class="shape s4">■</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 1. HIDE / SHOW                 -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-pink" id="sec-hide">
+      <div class="card-label">01</div>
+      <div class="card-header">
+        <div class="card-icon">👁️</div>
+        <div>
+          <h2>Hide / Show</h2>
+          <p class="card-desc">Sembunyikan dan tampilkan elemen dengan <code>hide()</code>, <code>show()</code>, dan <code>toggle()</code></p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-hide">
+          <span>🐱</span> Saya bisa disembunyikan!
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnHide">hide()</button>
+        <button class="btn btn-dark" id="btnShow">show()</button>
+        <button class="btn btn-accent" id="btnToggle">toggle()</button>
+      </div>
+      <div class="code-hint"><code>$("#box").hide(500);</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 2. FADE                        -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-yellow" id="sec-fade">
+      <div class="card-label">02</div>
+      <div class="card-header">
+        <div class="card-icon">🌫️</div>
+        <div>
+          <h2>Fade</h2>
+          <p class="card-desc">Efek transparansi dengan <code>fadeIn()</code>, <code>fadeOut()</code>, <code>fadeToggle()</code>, dan <code>fadeTo()</code></p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-fade">
+          <span>🌟</span> Saya bisa memudar!
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnFadeOut">fadeOut()</button>
+        <button class="btn btn-dark" id="btnFadeIn">fadeIn()</button>
+        <button class="btn btn-dark" id="btnFadeToggle">fadeToggle()</button>
+        <button class="btn btn-accent" id="btnFadeTo">fadeTo(0.3)</button>
+      </div>
+      <div class="code-hint"><code>$("#box").fadeOut(800).fadeIn(800);</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 3. SLIDE                       -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-green" id="sec-slide">
+      <div class="card-label">03</div>
+      <div class="card-header">
+        <div class="card-icon">🎢</div>
+        <div>
+          <h2>Slide</h2>
+          <p class="card-desc">Efek geser dengan <code>slideDown()</code>, <code>slideUp()</code>, dan <code>slideToggle()</code></p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-slide">
+          <span>🎠</span> Saya bisa bergeser naik/turun!
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnSlideUp">slideUp()</button>
+        <button class="btn btn-dark" id="btnSlideDown">slideDown()</button>
+        <button class="btn btn-accent" id="btnSlideToggle">slideToggle()</button>
+      </div>
+      <div class="code-hint"><code>$("#box").slideUp(600).slideDown(600);</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 4. ANIMATE                     -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-blue" id="sec-animate">
+      <div class="card-label">04</div>
+      <div class="card-header">
+        <div class="card-icon">🎬</div>
+        <div>
+          <h2>Animate</h2>
+          <p class="card-desc">Animasi CSS kustom dengan <code>animate()</code> — gerakkan posisi, ukuran, opacity!</p>
+        </div>
+      </div>
+      <div class="demo-area animate-area">
+        <div class="demo-box animate-box" id="box-animate">
+          <span>🚀</span> Animasikan aku!
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnAnimateRight">→ Geser Kanan</button>
+        <button class="btn btn-dark" id="btnAnimateBig">⬆ Perbesar</button>
+        <button class="btn btn-accent" id="btnAnimateReset">↺ Reset</button>
+      </div>
+      <div class="code-hint"><code>$("#box").animate({left:"200px", fontSize:"24px"}, 800);</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 5. STOP                        -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-orange" id="sec-stop">
+      <div class="card-label">05</div>
+      <div class="card-header">
+        <div class="card-icon">🛑</div>
+        <div>
+          <h2>Stop</h2>
+          <p class="card-desc">Hentikan animasi yang sedang berjalan dengan <code>stop()</code></p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-stop">
+          <span>🏃</span> Klik Start lalu Stop!
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnStopStart">▶ Start Animasi</button>
+        <button class="btn btn-accent" id="btnStopNow">⏹ stop()</button>
+      </div>
+      <div class="code-hint"><code>$("#box").stop(true, true);</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 6. CALLBACK                    -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-purple" id="sec-callback">
+      <div class="card-label">06</div>
+      <div class="card-header">
+        <div class="card-icon">📞</div>
+        <div>
+          <h2>Callback</h2>
+          <p class="card-desc">Fungsi yang dijalankan <em>setelah</em> animasi selesai — jangan keburu-buru!</p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-callback">
+          <span>🔔</span> Saya punya callback!
+        </div>
+        <div class="callback-log" id="callbackLog">
+          <p class="log-hint">Log callback muncul di sini...</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnCallback">▶ Jalankan + Callback</button>
+        <button class="btn btn-accent" id="btnCallbackReset">↺ Reset</button>
+      </div>
+      <div class="code-hint"><code>$("#box").hide(500, function(){ alert("Selesai!"); });</code></div>
+    </section>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- 7. CHAINING                    -->
+    <!-- ═══════════════════════════════ -->
+    <section class="card card-teal" id="sec-chaining">
+      <div class="card-label">07</div>
+      <div class="card-header">
+        <div class="card-icon">⛓️</div>
+        <div>
+          <h2>Chaining</h2>
+          <p class="card-desc">Rangkai banyak method dalam 1 baris — <code>.css().slideUp().slideDown().fadeIn()</code></p>
+        </div>
+      </div>
+      <div class="demo-area">
+        <div class="demo-box" id="box-chain">
+          <span>⚡</span> Lihat chaining beraksi!
+        </div>
+        <div class="chain-log" id="chainLog"></div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-dark" id="btnChain1">Chain 1: css+slideUp+slideDown</button>
+        <button class="btn btn-dark" id="btnChain2">Chain 2: fadeOut+fadeIn+css</button>
+        <button class="btn btn-accent" id="btnChainReset">↺ Reset</button>
+      </div>
+      <div class="code-hint"><code>$("#box").css("color","red").slideUp(400).slideDown(400);</code></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>✨ Dibuat dengan <strong>jQuery</strong> · Latihan Pemrograman Web Dasar · 2025</p>
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- File JS kita -->
+  <script src="script.js"></script>
+</body>
+</html>
